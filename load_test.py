@@ -1,7 +1,7 @@
 """Load test for the distributed banking system.
 
 Generates a larger transaction file, runs bin/banking with 3 clusters x 3 servers,
-and prints the numbers to put on the resume. Your original CSV is restored afterwards.
+and prints the results. Your original CSV is restored afterwards.
 Run from the repo folder:  python3 load_test.py
 """
 import os, random, re, shutil, subprocess, glob
@@ -10,7 +10,7 @@ import sys
 KEEP = "--keep" in sys.argv          # --keep saves a copy of the databases in diag_dbs/ for debugging
 args = [a for a in sys.argv[1:] if a != "--keep"]
 SETS, PER_SET, SEED = (int(args[0]) if args else 50), 20, 7
-CSV = "New_Test_Cases_-_Lab3.csv"
+CSV = "testdata/transactions.csv"
 SERVERS = [f"S{i}" for i in range(1, 10)]
 CONTACTS = ["S1", "S4", "S7"]
 

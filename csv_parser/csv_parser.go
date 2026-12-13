@@ -20,7 +20,7 @@ type Set struct {
 	SetNumber         int
 	Transactions      []Transaction
 	ActiveServerList  []string
-	ContactServerList []string // Additional list for the lab2 test cases
+	ContactServerList []string // Contact (leader) server for each cluster
 }
 
 func ParseCSV(filename string) ([]Set, error) {
@@ -78,7 +78,7 @@ func ParseCSV(filename string) ([]Set, error) {
 					activeServerList[i] = strings.TrimSpace(activeServerList[i])
 				}
 
-				// Extracting the byzantine server list from the row for lab2 test cases
+				// Read the contact server list from the row
 				contactServerList := make([]string, 0)
 				if len(row) > 3 {
 					newListStr := strings.Trim(row[3], "[]")

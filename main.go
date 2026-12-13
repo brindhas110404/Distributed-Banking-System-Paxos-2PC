@@ -65,7 +65,7 @@ func main() {
 	}
 
 	// Parse CSV for transaction sets
-	sets, err := csv_parser.ParseCSV("New_Test_Cases_-_Lab3.csv")
+	sets, err := csv_parser.ParseCSV("testdata/transactions.csv")
 	if err != nil {
 		log.Fatalf("Failed to parse CSV: %v", err)
 	}

@@ -139,9 +139,10 @@ distributed-banking/
 │   ├── rpcpool.go            # Reusable RPC connection per server
 │   └── transactionqueue.go   # Transaction queue implementation
 │
-├── guide.csv                  # Test case files
-├── lab1_Test.csv
-└── New_Test_Cases_-_Lab3.csv
+└── testdata/
+    ├── transactions.csv       # Default transaction sets
+    ├── basic.csv              # Smaller set of transfers
+    └── example.csv            # Format example
 ```
 
 ## Core Components
@@ -419,11 +420,12 @@ Client → Dest Contact Server (async)   ──┼─→ Both complete
    ```
 
 2. **Configure the system**:
-   - Enter number of clusters (e.g., `2`)
-   - Enter number of servers per cluster (e.g., `3`)
+   - Enter number of clusters: `3`
+   - Enter number of servers per cluster: `3`
+   - (The included data uses 9 servers, S1 to S9, in 3 clusters.)
 
 3. **Process transactions**:
-   - System reads transactions from `New_Test_Cases_-_Lab3.csv`
+   - System reads transactions from `testdata/transactions.csv`
    - Transactions are processed set by set
    - After each set, interactive menu appears
 
@@ -533,9 +535,9 @@ The system tracks and reports:
 ## Testing and Results
 
 ### Included test cases
-- `guide.csv`: example transactions
-- `lab1_Test.csv`: Lab 1 test cases
-- `New_Test_Cases_-_Lab3.csv`: Lab 3 test cases (used by default)
+- `testdata/transactions.csv`: main transaction sets (used by default)
+- `testdata/basic.csv`: smaller set of transfers
+- `testdata/example.csv`: format example
 
 To use a different test file, change the filename in `main.go`:
 ```go
