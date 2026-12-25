@@ -21,7 +21,7 @@ func TestServerAddresses(t *testing.T) {
 }
 
 func TestQuorumIsMajorityOfCluster(t *testing.T) {
-	for servers, want := range map[int]int{1: 1, 3: 2, 5: 3} {
+	for servers, want := range map[int]int{1: 1, 3: 2, 4: 3, 5: 3, 6: 4} {
 		SetServersPerCluster(servers)
 		if got := GetQuorumSize(); got != want {
 			t.Fatalf("cluster of %d: quorum %d, want %d", servers, got, want)
