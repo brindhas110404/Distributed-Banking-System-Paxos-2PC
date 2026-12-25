@@ -139,7 +139,6 @@ distributed-banking/
 │   ├── contactserverforclusterid.go # Contact server selection
 │   ├── preparerequest.go     # Paxos prepare request type
 │   ├── filteractiveservers.go # Server filtering utilities
-│   ├── caluculatenewshards.go # Shard redistribution logic
 │   ├── serverstatus.go       # Server status tracking
 │   ├── rpcpool.go            # Reusable RPC connection per server
 │   └── transactionqueue.go   # Transaction queue implementation
