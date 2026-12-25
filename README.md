@@ -96,7 +96,7 @@ This distributed banking system simulates a multi-cluster, multi-server banking 
 
 ## Technologies Used
 
-- **Go 1.23.2**: Primary programming language
+- **Go** (1.23 or later; CI uses the latest stable release): Primary programming language
 - **SQLite3**: Embedded database for persistent storage
 - **RPC (net/rpc)**: Inter-server communication
 - **UUID**: Unique transaction ID generation
@@ -395,7 +395,7 @@ Client → Dest Contact Server (async)   ──┼─→ Both complete
 
 ### Prerequisites
 
-- Go 1.23.2 or later
+- Go 1.23 or later (the latest stable release is recommended, for security fixes)
 - SQLite3 (usually included with Go SQLite driver)
 
 ### Installation
