@@ -72,7 +72,7 @@ This distributed banking system simulates a multi-cluster, multi-server banking 
 1. **Distributed Consensus**
    - Paxos protocol implementation for cluster-level consensus
    - Quorum-based voting mechanism
-   - Leader election through ballot numbers
+   - Ballot numbers that order each leader's rounds (the leader is the cluster's contact server; there is no separate election protocol)
 
 2. **Cross-Shard Transaction Support**
    - Two-Phase Commit (2PC) protocol
@@ -294,7 +294,7 @@ Client → Dest Contact Server (async)   ──┼─→ Both complete
 **Purpose**: Ensure all servers in a cluster agree on transaction order
 
 **Process:**
-1. **Leader Election**: Server with highest ballot number becomes leader
+1. **Leader**: The cluster's contact server (named in the test file) leads the round and raises the ballot number
 2. **Prepare Phase**: 
    - Leader fetches longest history from all replicas
    - Sends prepare request with longest history and new ballot number
