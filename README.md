@@ -1,5 +1,7 @@
 # Distributed Banking System
 
+[![tests](https://github.com/brindhas110404/Distributed-Banking-System-Paxos-2PC/actions/workflows/tests.yml/badge.svg)](https://github.com/brindhas110404/Distributed-Banking-System-Paxos-2PC/actions/workflows/tests.yml)
+
 A distributed banking system implementing **Paxos consensus protocol** and **Two-Phase Commit (2PC)** for transaction management across multiple clusters and servers. This system ensures consistency, fault tolerance, and atomicity in a distributed environment.
 
 ## Table of Contents
@@ -108,12 +110,15 @@ distributed-banking/
 ├── load_test.py               # Load test: 1,000 transfers with failures, checks replicas
 ├── go.mod                     # Go module dependencies
 ├── go.sum                     # Dependency checksums
+├── .github/workflows/tests.yml # CI: go vet and go test -race on every push
 │
 ├── client/                    # Client-side RPC communication
 │   └── client.go             # Transaction sending functions
 │
 ├── server/                    # Server implementation
-│   └── server.go             # Server RPC handlers and logic
+│   ├── server.go             # Server RPC handlers and logic
+│   ├── server_test.go        # Locks, balances, catch-up, 2PC commit and abort
+│   └── cluster_test.go       # Real 3-server Paxos cluster over net/rpc
 │
 ├── database/                  # Database layer
 │   ├── database.go           # Database initialization
@@ -533,6 +538,20 @@ The system tracks and reports:
 7. **Monitoring Dashboard**: Real-time visualization of system state
 
 ## Testing and Results
+
+### Automated tests
+
+21 Go tests run on every push with GitHub Actions (`go vet` and `go test -race`):
+
+- **Cluster tests** start a real three-server Paxos cluster over `net/rpc`. A transfer must land on all three replicas; with one server down the other two (a majority) still commit; when the server comes back, the next round's prepare phase catches it up exactly once, and every replica ends with the same balances.
+- **Server tests** cover locking and balance checks, rejecting a transfer without enough money or while a client is locked, catch-up that never applies the same transfer twice (the double-applied commit bug), and Two-Phase Commit abort (money returned, locks released) and commit.
+- **Database, CSV parser and shared helper tests** cover balances, locks, duplicate transaction IDs, restarts keeping balances, test-file parsing, quorum size and server addresses.
+
+```bash
+go test -race ./...
+```
+
+I checked that the tests catch real bugs by breaking the code on purpose: skipping the "already applied" check, dropping the balance check, not refunding on abort, and followers ignoring the leader's history each make a test fail.
 
 ### Included test cases
 - `testdata/transactions.csv`: main transaction sets (used by default)
